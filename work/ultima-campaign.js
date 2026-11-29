@@ -13,7 +13,6 @@
           [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
           { duration: 580, delay, easing: 'ease-out', fill: 'backwards' }
         );
-        if (target === video.parentElement) video.play().catch(() => {});
       }
     }
   }, { threshold: 0.12 });
