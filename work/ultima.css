@@ -15,3 +15,44 @@
 .project-intro .project-copy .ultima-story p:not(:last-child) {
   margin-block-end: 1em;
 }
+
+.ultima-identity {
+  background: #366b87;
+  padding: clamp(28px, 5vw, 72px) 4vw;
+}
+
+.ultima-identity-stage {
+  display: grid;
+  gap: clamp(28px, 5vw, 72px);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+
+.ultima-identity-stage figure { margin: 0; }
+.ultima-identity-stage img { display: block; width: 100%; height: auto; }
+
+@media (min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .ultima-identity[data-pinned] {
+    padding-block: 0;
+    height: calc(var(--ultima-sheet-count) * 100svh + 60svh);
+  }
+
+  .ultima-identity[data-pinned] .ultima-identity-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    gap: 0;
+  }
+
+  .ultima-identity[data-pinned] figure {
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+
+  .ultima-identity[data-pinned] img {
+    max-height: 84svh;
+    object-fit: contain;
+  }
+}
