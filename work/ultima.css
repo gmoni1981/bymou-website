@@ -1,5 +1,8 @@
 .ultima-story {
-  max-width: 680px;
+  max-width: 620px;
+  font-size: clamp(18px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 1.55;
   padding-block-start: clamp(24px, 4vw, 60px);
 }
 
@@ -9,6 +12,6 @@
   letter-spacing: -.035em;
 }
 
-.project-intro .ultima-story .snap-tagline {
-  font-size: 1.15em;
+.project-intro .project-copy .ultima-story p:not(:last-child) {
+  margin-block-end: 1em;
 }
