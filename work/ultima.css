@@ -104,3 +104,10 @@
 @media (max-width: 650px) {
   .ultima-campaign-stills-pair { grid-template-columns: 1fr; }
 }
+
+.ultima-campaign-grid.ultima-campaign-portrait-pair {
+  width: 100%;
+  gap: var(--ultima-stills-gap);
+}
+
+.ultima-campaign-portrait-pair img { height: 100%; object-fit: contain; }
