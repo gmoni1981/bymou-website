@@ -1,0 +1,14 @@
+.ultima-story {
+  max-width: 680px;
+  padding-block-start: clamp(24px, 4vw, 60px);
+}
+
+.ultima-story h2 {
+  margin: 0 0 .85em;
+  font: 400 clamp(26px, 3vw, 44px)/1.1 BYMOU Project Serif, Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.project-intro .ultima-story .snap-tagline {
+  font-size: 1.15em;
+}
