@@ -56,3 +56,29 @@
     object-fit: contain;
   }
 }
+
+.ultima-campaign {
+  background: #EFE4D3;
+  padding: clamp(36px, 6vw, 88px) 4vw;
+}
+
+.ultima-campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 22px);
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+.ultima-campaign-grid figure { margin: 0; aspect-ratio: 9 / 16; }
+.ultima-campaign-grid :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+@media (max-width: 650px) {
+  .ultima-campaign-grid { grid-template-columns: 1fr; }
+}
