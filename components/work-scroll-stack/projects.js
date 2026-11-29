@@ -39,8 +39,8 @@ export const projects = [
   {
     "name": "ULTIMA",
     "category": "Brand Strategy \u00b7 Visual Identity \u00b7 Packaging \u00b7 Art Direction \u00b7 Advertising Campaign",
-    "cover": "/public/projects/ultima/sunlit-olive-oil.webp",
-    "alt": "ULTIMA olive oil poured over torn bread against a sunlit blue wall",
+    "cover": "/public/projects/ultima/ancora-cinque-minuti.webp",
+    "alt": "Ancora cinque minuti. ULTIMA olive oil on a sunlit café table between two chairs against a cobalt wall",
     "href": "/work/ultima.html"
   }
 ];
