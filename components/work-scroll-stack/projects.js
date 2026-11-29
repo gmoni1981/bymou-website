@@ -35,5 +35,12 @@ export const projects = [
     "cover": "/public/projects/good-bug/cobalt-can-trio.png",
     "alt": "Three GOOD BUG soda cans on cobalt blue with oversized cream lettering",
     "href": "/work/good-bug.html"
+  },
+  {
+    "name": "ULTIMA",
+    "category": "Brand Strategy \u00b7 Visual Identity \u00b7 Packaging \u00b7 Art Direction \u00b7 Advertising Campaign",
+    "cover": "/public/projects/ultima/sunlit-olive-oil.webp",
+    "alt": "ULTIMA olive oil poured over torn bread against a sunlit blue wall",
+    "href": "/work/ultima.html"
   }
 ];
