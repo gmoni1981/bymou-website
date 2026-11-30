@@ -10,7 +10,7 @@
       if (!reducedMotion.matches) {
         const delay = target === video.parentElement && matchMedia('(min-width: 651px)').matches ? 140 : 0;
         target.animate(
-          [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          [{ opacity: 0 }, { opacity: 1 }],
           { duration: 580, delay, easing: 'ease-out', fill: 'backwards' }
         );
       }
@@ -18,3 +18,23 @@
   }, { threshold: 0.12 });
   campaign.querySelectorAll('figure').forEach(figure => observer.observe(figure));
 })();
+
+document.querySelectorAll('.ultima-video-frame').forEach(frame => {
+  const video = frame.querySelector('video');
+  const button = frame.querySelector('button');
+
+  function updateSound() {
+    button.textContent = video.muted ? 'Sound off' : 'Sound on';
+    button.setAttribute('aria-pressed', String(!video.muted));
+  }
+
+  video.addEventListener('volumechange', updateSound);
+  button.addEventListener('click', () => {
+    video.muted = !video.muted;
+    video.play().catch(() => {});
+    updateSound();
+  });
+
+  updateSound();
+  button.hidden = false;
+});
