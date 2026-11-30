@@ -1,19 +1,10 @@
 export const projects = [
   {
-    "name": "SCOOP CULT",
-    "category": "Branding / Art Direction / Campaign",
-    "cover": "/public/projects/scoop-cult/showcase.png",
-    "alt": "SCOOP CULT ice cream tubs and chocolate cookie sandwich packaging on a coral set",
-    "href": "/work/scoop-cult.html",
-    "tagline": "Seriously Good. Never Serious.",
-    "agency": "BYMOU Studio"
-  },
-  {
-    "name": "Élan Pâtisserie",
-    "category": "Identity & Campaign",
-    "cover": "/public/projects/elan-bakery/elan-unwrapped.png",
-    "alt": "A pastry being unwrapped in cream and terracotta Élan Pâtisserie paper",
-    "href": "/work/elan-bakery.html"
+    "name": "ULTIMA",
+    "category": "Brand Strategy \u00b7 Visual Identity \u00b7 Packaging \u00b7 Art Direction \u00b7 Advertising Campaign",
+    "cover": "/public/projects/ultima/ancora-cinque-minuti.webp",
+    "alt": "Ancora cinque minuti. ULTIMA olive oil on a sunlit café table between two chairs against a cobalt wall",
+    "href": "/work/ultima.html"
   },
   {
     "name": "SNAP THEORY",
@@ -23,11 +14,11 @@ export const projects = [
     "href": "/work/snap-theory.html"
   },
   {
-    "name": "TOSS CLUB",
-    "category": "Branding, Packaging & Art Direction",
-    "cover": "/public/projects/toss-club/good-food-bad-manners.png",
-    "alt": "TOSS CLUB Crunch Club, Green Goddess and Spicy Romance salad bowls on yellow with the line Good food. Bad manners.",
-    "href": "/work/toss-club.html"
+    "name": "Élan Pâtisserie",
+    "category": "Identity & Campaign",
+    "cover": "/public/projects/elan-bakery/elan-unwrapped.png",
+    "alt": "A pastry being unwrapped in cream and terracotta Élan Pâtisserie paper",
+    "href": "/work/elan-bakery.html"
   },
   {
     "name": "GOOD BUG",
@@ -37,10 +28,19 @@ export const projects = [
     "href": "/work/good-bug.html"
   },
   {
-    "name": "ULTIMA",
-    "category": "Brand Strategy \u00b7 Visual Identity \u00b7 Packaging \u00b7 Art Direction \u00b7 Advertising Campaign",
-    "cover": "/public/projects/ultima/ancora-cinque-minuti.webp",
-    "alt": "Ancora cinque minuti. ULTIMA olive oil on a sunlit café table between two chairs against a cobalt wall",
-    "href": "/work/ultima.html"
+    "name": "TOSS CLUB",
+    "category": "Branding, Packaging & Art Direction",
+    "cover": "/public/projects/toss-club/good-food-bad-manners.png",
+    "alt": "TOSS CLUB Crunch Club, Green Goddess and Spicy Romance salad bowls on yellow with the line Good food. Bad manners.",
+    "href": "/work/toss-club.html"
+  },
+  {
+    "name": "SCOOP CULT",
+    "category": "Branding / Art Direction / Campaign",
+    "cover": "/public/projects/scoop-cult/showcase.png",
+    "alt": "SCOOP CULT ice cream tubs and chocolate cookie sandwich packaging on a coral set",
+    "href": "/work/scoop-cult.html",
+    "tagline": "Seriously Good. Never Serious.",
+    "agency": "BYMOU Studio"
   }
 ];
