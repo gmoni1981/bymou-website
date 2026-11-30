@@ -146,19 +146,11 @@
 /* These two stills share native dimensions, so their row needs no portrait mat. */
 #ultima-campaign-tote-and-sachets figure { aspect-ratio: 1122 / 1402; }
 
-.ultima-founders-film {
-  position: relative;
-  width: min(78%, 764.4px);
-  margin: clamp(20px, 3vw, 42px) auto;
-}
+.ultima-founders-film { position: relative; }
 
 .ultima-founders-film video {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-}
-
-@media (max-width: 650px) {
-  .ultima-founders-film { width: 100%; }
 }
