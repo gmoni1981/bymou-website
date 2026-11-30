@@ -38,3 +38,21 @@ document.querySelectorAll('.ultima-video-frame').forEach(frame => {
   updateSound();
   button.hidden = false;
 });
+
+(() => {
+  const film = document.querySelector('#ultima-founders-film video');
+  if (!film) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (reduced.matches) return;
+    if (entry.isIntersecting) film.play().catch(() => {});
+    else film.pause();
+  });
+
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) film.pause();
+    observer.unobserve(film);
+    observer.observe(film);
+  });
+  observer.observe(film);
+})();
