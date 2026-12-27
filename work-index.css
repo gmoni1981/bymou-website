@@ -52,13 +52,13 @@
   background-color:#0022D7;
 }
 
-/* ULTIMA’s campaign artwork defines its own frame at every width. */
-.work-index .scroll-stack__slot .wi-project:has(a[href$="/work/ultima.html"]),
-.work-index .scroll-stack__slot .wi-project-link[href$="/work/ultima.html"] {
+/* These campaign covers define their own frames at every width. */
+.work-index .scroll-stack__slot .wi-project:has(a:is([href$="/work/ultima.html"], [href$="/work/soft-riot.html"])),
+.work-index .scroll-stack__slot .wi-project-link:is([href$="/work/ultima.html"], [href$="/work/soft-riot.html"]) {
   height:auto;
   grid-template-rows:auto auto;
 }
-.work-index .scroll-stack__slot .wi-project-link[href$="/work/ultima.html"] img {
+.work-index .scroll-stack__slot .wi-project-link:is([href$="/work/ultima.html"], [href$="/work/soft-riot.html"]) img {
   height:auto;
   aspect-ratio:auto;
   object-fit:contain;
