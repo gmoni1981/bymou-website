@@ -110,3 +110,14 @@
   object-fit: contain;
   margin: var(--riot-spread-gap) auto 0;
 }
+
+/* SOFT RIOT theme for the shared brand universe carousel. */
+.soft-riot .riot-dna.cult {
+  background: #ff1c7f;
+  color: #0e0e10;
+  --cult-progress: .166667;
+}
+.soft-riot .riot-dna .cult-heading h2 {
+  font: 400 clamp(34px, 6vw, 82px)/1.03 "Soft Riot Anton", Impact, sans-serif;
+}
+.soft-riot .riot-dna .cult-slide img { object-fit: contain; }
