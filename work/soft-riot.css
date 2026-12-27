@@ -136,3 +136,41 @@
   aspect-ratio: 16 / 9;
   object-fit: contain;
 }
+
+.soft-riot :is(.riot-campaign, [aria-labelledby="approach"]) .riot-headline {
+  font-size: clamp(1.4rem, 3.4vw, 3.04rem);
+}
+.soft-riot .riot-campaign-subtitle {
+  margin: 0 0 18px;
+  font: 400 14px/1.5 Arial, sans-serif;
+}
+.soft-riot .riot-campaign-sequence {
+  width: min(calc(100% - 2 * clamp(20px, 5vw, 80px)), 1040px);
+  margin-inline: auto;
+  padding-bottom: clamp(30px, 4vw, 60px);
+  display: grid;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.soft-riot .riot-campaign-verticals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.soft-riot .riot-campaign-sequence img,
+.soft-riot .riot-campaign-verticals video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.soft-riot .riot-campaign-sequence img { aspect-ratio: 16 / 9; }
+.soft-riot .riot-campaign-verticals video { aspect-ratio: 9 / 16; }
+.soft-riot :is(.riot-campaign, .riot-campaign-sequence) .portfolio-video-sound {
+  position: static;
+  margin-top: 8px;
+  background: #fff;
+  color: #0e0e10;
+}
+@media (max-width: 640px) {
+  .soft-riot .riot-campaign-verticals { grid-template-columns: minmax(0, 1fr); }
+}
