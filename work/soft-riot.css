@@ -68,5 +68,5 @@
 
 .soft-riot .riot-editorial-pair img.riot-editorial-landscape {
   grid-column: 1 / -1;
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 9;
 }
