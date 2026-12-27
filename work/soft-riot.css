@@ -40,3 +40,28 @@
 @media (max-width: 700px) {
   .soft-riot .riot-pair { grid-template-columns: 1fr; }
 }
+
+/* Ivory sampled from the E in the original Emotional Baggage hero. */
+.soft-riot .riot-editorial-spread {
+  background: #f2e4ca;
+  padding: clamp(24px, 4.5vw, 72px) clamp(20px, 5vw, 80px);
+}
+.soft-riot .riot-editorial-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+.soft-riot .riot-editorial-pair :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .soft-riot .riot-editorial-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
