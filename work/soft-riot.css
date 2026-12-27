@@ -73,6 +73,8 @@
 
 .soft-riot .riot-editorial-spread {
   --riot-spread-inset: clamp(20px, 5vw, 80px);
+  --riot-spread-width: 1040px;
+  --riot-spread-edge: max(var(--riot-spread-inset), calc((100% - var(--riot-spread-width)) / 2));
   --riot-spread-padding: clamp(24px, 4.5vw, 72px);
   --riot-spread-gap: clamp(16px, 2.4vw, 36px);
   background: #0e0e10;
@@ -80,13 +82,13 @@
 }
 .soft-riot .riot-unboxing {
   background: #fff;
-  padding: var(--riot-spread-padding) var(--riot-spread-inset) 0;
+  padding: var(--riot-spread-padding) var(--riot-spread-inset) var(--riot-spread-edge);
 }
 .soft-riot .riot-editorial-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--riot-spread-gap);
-  width: min(100%, 1040px);
+  width: min(100%, var(--riot-spread-width));
   margin-inline: auto;
 }
 .soft-riot .riot-editorial-pair :is(img, video) {
@@ -104,11 +106,11 @@
 
 .soft-riot .riot-editorial-landscape {
   display: block;
-  width: min(calc(100% - 2 * var(--riot-spread-inset)), 1040px);
+  width: min(calc(100% - 2 * var(--riot-spread-inset)), var(--riot-spread-width));
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  margin: var(--riot-spread-gap) auto 0;
+  margin: var(--riot-spread-edge) auto 0;
 }
 
 /* SOFT RIOT theme for the shared brand universe carousel. */
