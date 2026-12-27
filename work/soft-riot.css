@@ -8,13 +8,34 @@
 .soft-riot .riot-label {
   color: var(--riot-pink);
   margin: 0 0 1rem;
-  font: 700 .78rem/1.4 Arial, sans-serif;
+  font: 700 12px/1.4 Arial, sans-serif;
   letter-spacing: .14em;
 }
 .soft-riot .riot-headline {
-  margin: .8rem 0 1.2rem;
-  font: 400 clamp(2.4rem, 5.8vw, 5.25rem)/1.02 "Soft Riot Anton", Impact, sans-serif;
+  margin: 0 0 18px;
+  font: 400 clamp(1.75rem, 4.25vw, 3.8rem)/1.02 "Soft Riot Anton", Impact, sans-serif;
   letter-spacing: .005em;
+}
+.soft-riot .project-intro {
+  padding-block: clamp(30px, 3.75vw, 60px);
+}
+.soft-riot .project-intro .project-copy {
+  max-width: 65ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.soft-riot .project-intro .project-copy p:not(:last-child) {
+  margin-block-end: 18px;
+}
+.soft-riot .project-intro .project-copy .riot-category {
+  font-size: 21px;
+  margin-block-end: 6px;
+}
+.soft-riot .project-intro .project-copy .project-services {
+  font-size: 14px;
+}
+@media (max-width: 768px) {
+  .soft-riot .project-intro .project-copy { font-size: 16px; }
 }
 .soft-riot .riot-media {
   width: min(92%, 1600px);
@@ -54,7 +75,7 @@
   --riot-spread-inset: clamp(20px, 5vw, 80px);
   --riot-spread-padding: clamp(24px, 4.5vw, 72px);
   --riot-spread-gap: clamp(16px, 2.4vw, 36px);
-  background: #f2e4ca;
+  background: #0e0e10;
   padding-bottom: var(--riot-spread-padding);
 }
 .soft-riot .riot-unboxing {
