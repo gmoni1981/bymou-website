@@ -174,3 +174,34 @@
 @media (max-width: 640px) {
   .soft-riot .riot-campaign-verticals { grid-template-columns: minmax(0, 1fr); }
 }
+
+.soft-riot .riot-finale video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.soft-riot .riot-finale .riot-campaign-verticals :is(video, img) { aspect-ratio: 9 / 16; }
+.soft-riot .riot-closing {
+  width: min(calc(100% - 2 * clamp(20px, 5vw, 80px)), 1040px);
+  margin-inline: auto;
+  padding-block: clamp(26px, 5vw, 72px);
+}
+.soft-riot .riot-closing .riot-headline { font-size: clamp(21px, 5vw, 76px); }
+.soft-riot .riot-closing-slash {
+  display: block;
+  text-align: right;
+  color: var(--riot-pink);
+  font: 400 clamp(34px, 8vw, 96px)/1 "Soft Riot Anton", Impact, sans-serif;
+}
+.soft-riot .riot-closing footer {
+  border-top: 1px solid #ffffff40;
+  margin-top: 18px;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 400 14px/1.5 Arial, sans-serif;
+}
+.soft-riot .riot-closing footer a { color: inherit; }
