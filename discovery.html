@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Discovery — BYMOU · Mou Grasso</title>
+  <meta name="description" content="Share your brand, creative ambitions and priorities with Mou Grasso before our first meeting. Eight short steps, free and open to everyone.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="canonical" href="https://bymou.space/discovery">
+  <link rel="icon" href="/assets/favicon/favicon.ico">
+  <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/discovery.css">
+  <script type="module" src="/discovery.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" aria-label="BYMOU home" href="/"><svg class="wordmark-svg" viewBox="0 0 226 46" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M10 2.5h3.6v13c2-1.9 4.8-3.1 8-3.1 7 0 12.6 5.3 12.6 12.2S28.6 36.8 21.6 36.8c-3.2 0-6-1.2-8-3.1V36.5H10V2.5zm3.6 22.1c0 4.9 3.8 8.6 8.7 8.6 4.9 0 8.7-3.7 8.7-8.6s-3.8-8.6-8.7-8.6c-4.9 0-8.7 3.7-8.7 8.6z"/>
+  <path d="M43 13h4l6.4 16 6.4-16h4l-9.8 23.5c-1.8 4.2-4.3 7-8.6 7h-2.5v-3.5h2c2.6 0 4-1.6 5.1-4.2l.7-1.7L43 13z"/>
+  <path d="M74 13h3.6v2.8c1.8-2 4.6-3.3 7.8-3.3 3.8 0 7 1.7 8.4 4.5 1.8-2.8 5.2-4.5 9-4.5 6.2 0 10.2 3.9 10.2 10.2V36.5h-3.6V23.5c0-4.3-2.4-6.6-6.4-6.6s-6.8 2.5-6.8 6.8V36.5h-3.6V23.5c0-4.3-2.4-6.6-6.4-6.6s-6.8 2.5-6.8 6.8V36.5H74V13z"/>
+  <path fill-rule="evenodd" d="M141.5 12c7.2 0 13 5.6 13 12.6s-5.8 12.6-13 12.6-13-5.6-13-12.6 5.8-12.6 13-12.6zm0 3.7c-5.1 0-9.2 4-9.2 8.9s4.1 8.9 9.2 8.9 9.2-4 9.2-8.9-4.1-8.9-9.2-8.9z"/>
+  <circle cx="141.5" cy="24.6" r="3.0"/>
+  <path d="M168 13h3.6v13.6c0 4.3 2.5 6.6 6.7 6.6 4.2 0 6.7-2.3 6.7-6.6V13h3.6v23.5h-3.6v-2.8c-1.8 2-4.6 3.3-7.8 3.3-6.4 0-9.8-4-9.8-10.4V13z"/>
+</svg></a>
+    <span>Client discovery</span>
+    <span class="duration">Private discovery / 5 min</span>
+  </header>
+  <main>
+    <section id="intro">
+      <h1 tabindex="-1"><em>Let's make</em> <span>something</span> <span>unmistakable<b>.</b></span></h1>
+      <div class="lead">
+        <p>Tell me a little about your brand, your vision and where you want to go. This will help me understand what you need before we meet.</p>
+        <button type="button" id="start" class="forward" hidden>Let's begin</button>
+        <noscript>Enable JavaScript for the questionnaire or email <a href="mailto:mou@bymou.space">mou@bymou.space</a>.</noscript>
+      </div>
+    </section>
+    <div id="journey" hidden>
+      <div class="meter"><span id="step"></span><progress aria-label="Questions" max="8" value="1"></progress></div>
+      <form id="brief" autocomplete="on" method="post" action="/api/discovery" novalidate>
+        <section hidden>
+          <div><h2 tabindex="-1">About <em>you.</em></h2><p>How can I reach you?</p></div>
+          <div class="fields">
+            <label>Full name<input name="name" autocomplete="name" required maxlength="90" placeholder="Your name"></label>
+            <label>Brand name <small>Optional</small><input name="company" autocomplete="organization" maxlength="110" placeholder="Your brand"></label>
+            <label>Email address<input name="email" type="email" required autocomplete="email" maxlength="160" placeholder="you@company.com"></label>
+            <label>Website or social media link <small>Optional</small><input name="site" autocomplete="url" inputmode="url" maxlength="220" placeholder="Website or @handle"></label>
+          </div>
+        </section>
+        <section hidden>
+          <div><h2 id="stage-title" tabindex="-1">Where is your brand <em>today?</em></h2><p>Choose one.</p></div>
+          <fieldset aria-labelledby="stage-title" data-options="stage"></fieldset>
+        </section>
+        <section hidden>
+          <div><h2 id="work-title" tabindex="-1">What are you <em>looking for?</em></h2><p>Choose all that apply.</p></div>
+          <div id="services"></div>
+        </section>
+        <section hidden>
+          <div><h2 tabindex="-1">Tell me about your <em>product.</em></h2><p>What do you sell? Who is your ideal customer? What makes your product different?</p></div>
+          <label>A few words <small>Optional</small><textarea name="product" rows="5" maxlength="600" placeholder="We make…"></textarea><span id="count">0 / 600</span></label>
+        </section>
+        <section hidden>
+          <div><h2 id="challenge-title" tabindex="-1">What is your biggest <em>challenge?</em></h2><p>Choose one.</p></div>
+          <div><fieldset class="many" aria-labelledby="challenge-title" data-options="challenge"></fieldset>
+          <label hidden>Other <small>Optional</small><input name="challengeExtra" maxlength="160" placeholder="Tell me about it"></label></div>
+        </section>
+        <section hidden>
+          <div><h2 tabindex="-1">Your <em>investment.</em></h2><p>Choose a currency and the range you have in mind.</p></div>
+          <div>
+            <fieldset data-options="currency" class="currency"><legend>Currency</legend></fieldset>
+            <fieldset data-options="budget" hidden><legend>Project budget</legend></fieldset>
+          </div>
+        </section>
+        <section hidden>
+          <div><h2 tabindex="-1">Your <em>timeline.</em></h2><p>When would you like to begin?</p></div>
+          <div>
+            <fieldset data-options="timeline"><legend>Start date</legend></fieldset>
+            <fieldset data-options="support"><legend>How would you like to work together?</legend></fieldset>
+          </div>
+        </section>
+        <section hidden>
+          <div><h2 tabindex="-1">Your creative <em>vision.</em></h2><p>What should the work feel like? Share anything you’d like me to see before we meet.</p></div>
+          <div class="fields">
+            <label>Inspiration links <small>Optional</small><textarea name="links" rows="2" maxlength="800" placeholder="Websites, moodboards, campaigns…"></textarea></label>
+            <label>Additional details <small>Optional</small><textarea name="details" rows="3" maxlength="1200" placeholder="The story behind your idea…"></textarea></label>
+            <label>Specific requirements <small>Optional</small><textarea name="requirements" rows="3" maxlength="800" placeholder="Deliverables, formats, deadlines…"></textarea></label>
+          </div>
+        </section>
+        <section id="review" hidden>
+          <div><h2 tabindex="-1">Your <em>brief.</em></h2><p>Take a last look. You can change any answer before you send it.</p>
+            <p class="note">Your answers go directly to Mou at BYMOU to prepare for your consultation. Please leave out passwords and sensitive information.</p></div>
+          <div><div id="answers"></div>
+            <div id="verification"></div>
+            <p role="status" id="notice"></p>
+            <button id="retry" type="button" hidden>Retry verification ↻</button>
+          </div>
+        </section>
+        <p role="alert" id="problem"></p>
+        <nav aria-label="Questionnaire">
+          <button type="button" id="back">Back</button>
+          <button class="forward" id="next" type="submit">Next</button>
+          <button class="forward" id="send" type="button" disabled hidden>Send my brief</button>
+        </nav>
+      </form>
+    </div>
+    <section id="thanks" hidden>
+      <h2 tabindex="-1">Brief sent<b>.</b> <em>Thank you.</em></h2>
+      <div class="lead"><p>I’ll take a closer look at your brand and get in touch about the next steps.</p><a class="forward" href="/">Back to BYMOU</a></div>
+    </section>
+  </main>
+  <footer><span>Mou Grasso <i>/</i> BYMOU</span><a href="mailto:mou@bymou.space">mou@bymou.space ↗</a></footer>
+</body>
+</html>
