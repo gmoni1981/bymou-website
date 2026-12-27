@@ -65,3 +65,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.soft-riot .riot-editorial-pair img.riot-editorial-landscape {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+}
