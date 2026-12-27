@@ -19,7 +19,7 @@
   <link rel="icon" href="/assets/favicon/favicon.ico">
   <link rel="stylesheet" href="/work/snap-theory.css">
   <link rel="stylesheet" href="/work/project-layout.css?v=1">
-  <link rel="stylesheet" href="/work/soft-riot.css?v=airport-16x9">
+  <link rel="stylesheet" href="/work/soft-riot.css?v=white-lettering">
   <link rel="stylesheet" href="/portfolio-video.css">
   <script src="/portfolio-video.js" defer></script>
 </head>
@@ -32,6 +32,24 @@
     <figure class="snap-hero">
       <img src="/public/projects/soft-riot/emotional-baggage.png" width="1672" height="941" fetchpriority="high"
            alt="SOFT RIOT / Emotional Baggage. Not My Problem. A model with a SOFT RIOT bottle lounges on a baggage cart surrounded by ivory cases and electric-pink straps.">
+      <!-- Recolour only the baked-in lettering, using its existing pixel edges. -->
+      <svg class="riot-hero-lettering" viewBox="0 0 1672 941" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="riot-lettering-bounds">
+            <rect x="61" y="47" width="333" height="22"/>
+            <rect x="59" y="86" width="525" height="114"/>
+            <rect x="59" y="203" width="466" height="116"/>
+            <rect x="58" y="330" width="505" height="52"/>
+            <rect x="61" y="392" width="298" height="24"/>
+          </clipPath>
+          <filter id="riot-white-lettering" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 2.83333 0 0 -1.38889"/>
+          </filter>
+        </defs>
+        <g clip-path="url(#riot-lettering-bounds)">
+          <image href="/public/projects/soft-riot/emotional-baggage.png" width="1672" height="941" filter="url(#riot-white-lettering)"/>
+        </g>
+      </svg>
     </figure>
 
     <section class="snap-intro project-intro" aria-labelledby="brand">
@@ -55,13 +73,15 @@
     </section>
 
     <section class="riot-editorial-spread" aria-label="Emotional Baggage campaign">
-      <div class="riot-editorial-pair">
-        <img src="/public/projects/soft-riot/Beauty_campaign_photograph_of_box_dbccd171_2K.webp" alt="The five SOFT RIOT essentials in an ivory presentation case lined in electric pink" width="1152" height="2048" loading="lazy" decoding="async">
-        <div class="portfolio-video-host">
-          <video data-src="/public/projects/soft-riot/261227_0001_video_edit_6333.mp4" aria-label="SOFT RIOT Emotional Baggage campaign video" width="720" height="1280" muted loop playsinline preload="none"></video>
+      <div class="riot-unboxing">
+        <div class="riot-editorial-pair">
+          <img src="/public/projects/soft-riot/Beauty_campaign_photograph_of_box_dbccd171_2K.webp" alt="The five SOFT RIOT essentials in an ivory presentation case lined in electric pink" width="1152" height="2048" loading="lazy" decoding="async">
+          <div class="portfolio-video-host">
+            <video data-src="/public/projects/soft-riot/261227_0001_video_edit_6333.mp4" aria-label="SOFT RIOT Emotional Baggage campaign video" width="720" height="1280" muted loop playsinline preload="none"></video>
+          </div>
         </div>
-        <img class="riot-editorial-landscape" src="/public/projects/soft-riot/airport-security-campaign.jpg" alt="SOFT RIOT products, a black handbag and pink baggage tags in an airport security tray" width="1376" height="768" loading="lazy" decoding="async">
       </div>
+      <img class="riot-editorial-landscape" src="/public/projects/soft-riot/airport-security-campaign.jpg" alt="SOFT RIOT products, a black handbag and pink baggage tags in an airport security tray" width="1376" height="768" loading="lazy" decoding="async">
     </section>
 
     <section class="snap-intro project-intro" aria-labelledby="vision">
