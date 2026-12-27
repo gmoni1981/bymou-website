@@ -123,3 +123,16 @@
   font: 400 clamp(34px, 6vw, 82px)/1.03 "Soft Riot Anton", Impact, sans-serif;
 }
 .soft-riot .riot-dna .cult-slide img { object-fit: contain; }
+
+.soft-riot .riot-campaign {
+  width: min(calc(100% - 2 * clamp(20px, 5vw, 80px)), 1040px);
+  margin-inline: auto;
+  padding-block: clamp(30px, 4vw, 60px);
+}
+.soft-riot .riot-campaign video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
