@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "Soft Riot Anton";
+  src: url("/assets/fonts/anton.woff2") format("woff2");
+  font-display: swap;
+}
+.soft-riot { background: #0e0e10; color: #fff; --riot-pink: #ff3896; }
+.soft-riot .project-identity img { width: min(100%, 230px); }
+.soft-riot .riot-label {
+  color: var(--riot-pink);
+  margin: 0 0 1rem;
+  font: 700 .78rem/1.4 Arial, sans-serif;
+  letter-spacing: .14em;
+}
+.soft-riot .riot-headline {
+  margin: .8rem 0 1.2rem;
+  font: 400 clamp(2.4rem, 5.8vw, 5.25rem)/1.02 "Soft Riot Anton", Impact, sans-serif;
+  letter-spacing: .005em;
+}
+.soft-riot .riot-media {
+  width: min(92%, 1600px);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+.soft-riot .riot-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.soft-riot .riot-media figure { margin: 0; }
+.soft-riot .riot-media :is(img, video) {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.soft-riot .riot-pair .riot-portrait { width: min(100%, 480px); justify-self: center; }
+.soft-riot figcaption { margin-block: .75rem; font-size: .8rem; }
+.soft-riot .riot-link { color: var(--riot-pink); text-underline-offset: .25em; }
+.soft-riot .riot-end { padding-block: clamp(2rem, 5vw, 4rem); }
+@media (max-width: 700px) {
+  .soft-riot .riot-pair { grid-template-columns: 1fr; }
+}

@@ -63,3 +63,9 @@
   aspect-ratio:auto;
   object-fit:contain;
 }
+
+/* Keep the typeset SOFT RIOT campaign cover intact in its existing card. */
+.work-index .scroll-stack__slot .wi-project-link img[src$="/soft-riot/emotional-baggage.png"] {
+  object-fit: contain;
+  background: #0e0e10;
+}
