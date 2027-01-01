@@ -100,7 +100,8 @@
     resetVerification();
     source?.focus({preventScroll:true});
   });
-  document.querySelector('#appointment-back').addEventListener('click', () => {
+  document.querySelector('#appointment-back').addEventListener('click', event => {
+    event.stopPropagation();
     form.hidden = summary.hidden = true;
     time.hidden = false;
     resetVerification();
