@@ -77,6 +77,7 @@
   background: var(--obsidian);
   color: var(--bone);
   --sheet-width: 100%;
+  --cult-progress: .142857;
 }
 .ff-system .cult-pin { box-sizing: border-box; padding: 28px 0 0; }
 .ff-system :is(.cult-heading, .cult-window, .cult-controls) { width: var(--sheet-width); }
@@ -135,6 +136,7 @@
 .ff-system .cult-slide img { transform: none; }
 .ff-system .cult-progress span {
   position: relative;
+  background: linear-gradient(to right, var(--signal) 80%, transparent 80%);
 }
 .ff-system .cult-progress span::after {
   content: "";
