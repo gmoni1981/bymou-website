@@ -45,7 +45,7 @@ export const projects = [
   },
   {
     "name": "FAULTFORM",
-    "category": "Brand Strategy, Visual Identity & Digital Experience",
+    "category": "Brand Strategy / Visual Identity / Digital Experience",
     "cover": "/public/projects/faultform/faultform-architectural-hero.jpg",
     "alt": "An interrupted orange line across concrete steps",
     "href":new URL("/work/faultform",import.meta.url).href
