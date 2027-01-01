@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/work/project-layout.css?v=1">
   <link rel="stylesheet" href="/work/scoop-identity.css?v=2">
   <script src="/work/scoop-identity.js?v=4" defer></script>
-  <link rel="stylesheet" href="/work/faultform.css?v=campaign-focus-1">
+  <link rel="stylesheet" href="/work/faultform.css?v=visible-loop">
 </head>
 <body class="snap-page">
   <header class="snap-nav">
@@ -130,27 +130,39 @@
         </figure>
         <figure>
           <figcaption id="ff-film-caption"><span>02 /</span> MOTION CAMPAIGN</figcaption>
-          <video id="ff-launch-film" data-ff-film src="/public/projects/faultform/launch-motion.mp4#t=0.001" width="360" height="640"
+          <div class="ff-film-frame">
+            <video id="ff-launch-film" data-ff-film src="/public/projects/faultform/launch-motion.mp4" width="360" height="640"
                  preload="metadata" controls muted playsinline aria-labelledby="ff-film-caption"></video>
-          <div class="ff-campaign-controls" hidden>
-            <button type="button" data-film-play aria-controls="ff-launch-film">Play film</button>
-            <button type="button" data-film-sound aria-controls="ff-launch-film">Enable sound</button>
+            <button type="button" class="ff-film-surface" data-film-play aria-label="Play film" aria-controls="ff-launch-film" hidden></button>
+            <button type="button" class="ff-film-speaker" data-film-sound aria-label="Sound" aria-pressed="false" aria-controls="ff-launch-film" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10v4h4l5 4V6l-5 4H4z"/>
+                <path class="ff-speaker-on" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>
+                <path class="ff-speaker-off" d="m16 10 4 4m0-4-4 4"/>
+              </svg>
+            </button>
           </div>
           <p class="ff-film-status" role="status" hidden></p>
         </figure>
       </div>
-      <script src="/work/faultform-campaign.js?v=product-film" defer></script>
+      <script src="/work/faultform-campaign.js?v=visible-loop" defer></script>
     </section>
 
     <section class="project-media ff-campaign ff-launch-film" id="product-launch-film" aria-labelledby="ff-product-film-title">
       <h2 id="ff-product-film-title"><span>03 /</span> PRODUCT LAUNCH FILM</h2>
       <figure>
-        <video id="ff-product-film" data-ff-film src="/public/projects/faultform/product-launch-film.mp4" width="1920" height="1080"
+        <div class="ff-film-frame">
+            <video id="ff-product-film" data-ff-film src="/public/projects/faultform/product-launch-film.mp4" width="1920" height="1080"
                preload="none" controls muted playsinline aria-labelledby="ff-product-film-title"></video>
-        <div class="ff-campaign-controls" hidden>
-          <button type="button" data-film-play aria-controls="ff-product-film">Play film</button>
-          <button type="button" data-film-sound aria-controls="ff-product-film">Enable sound</button>
-        </div>
+            <button type="button" class="ff-film-surface" data-film-play aria-label="Play film" aria-controls="ff-product-film" hidden></button>
+            <button type="button" class="ff-film-speaker" data-film-sound aria-label="Sound" aria-pressed="false" aria-controls="ff-product-film" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10v4h4l5 4V6l-5 4H4z"/>
+                <path class="ff-speaker-on" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>
+                <path class="ff-speaker-off" d="m16 10 4 4m0-4-4 4"/>
+              </svg>
+            </button>
+          </div>
         <p class="ff-film-status" role="status" hidden></p>
       </figure>
     </section>

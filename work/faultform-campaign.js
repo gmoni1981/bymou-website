@@ -1,38 +1,68 @@
 (() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   for (const video of document.querySelectorAll('video[data-ff-film]')) {
-    const film = video.parentElement;
-    const controls = film.querySelector('.ff-campaign-controls');
-    const play = controls.querySelector('[data-film-play]');
-    const sound = controls.querySelector('[data-film-sound]');
-    const status = film.querySelector('.ff-film-status');
+    const frame = video.parentElement;
+    const play = frame.querySelector('[data-film-play]');
+    const sound = frame.querySelector('[data-film-sound]');
+    const status = frame.parentElement.querySelector('.ff-film-status');
+    let visible = false;
+    let manualPause = false;
 
     function sync() {
-      play.textContent = video.ended ? 'Replay film' : video.paused ? 'Play film' : 'Pause film';
-      sound.textContent = video.muted ? 'Enable sound' : 'Mute sound';
+      play.setAttribute('aria-label', video.paused ? 'Play film' : 'Pause film');
+      sound.setAttribute('aria-pressed', String(!video.muted));
     }
-    function showError() {
-      status.textContent = 'The film could not play. Please try again.';
-      status.hidden = false;
+    function updateLoop() {
+      video.loop = !reducedMotion.matches;
+    }
+    function updatePlayback() {
+      if (!visible || document.hidden) {
+        video.pause();
+        video.muted = true;
+      } else if (!reducedMotion.matches && !manualPause && video.paused) {
+        // The dedicated playback surface remains usable if autoplay is blocked.
+        video.play().catch(() => {});
+      }
     }
     play.addEventListener('click', () => {
       status.hidden = true;
-      if (video.paused) video.play().catch(showError);
-      else video.pause();
+      if (video.paused) {
+        manualPause = false;
+        video.play().catch(() => {
+          status.textContent = 'The film could not play. Please try again.';
+          status.hidden = false;
+        });
+      } else {
+        manualPause = true;
+        video.pause();
+      }
     });
     sound.addEventListener('click', () => { video.muted = !video.muted; });
-    for (const event of ['play', 'pause', 'ended', 'volumechange']) video.addEventListener(event, sync);
-    video.addEventListener('error', showError);
+    for (const event of ['play','pause','ended','volumechange']) video.addEventListener(event,sync);
     video.controls = false;
-    controls.hidden = false;
+    play.hidden = sound.hidden = false;
     sync();
+    updateLoop();
 
-    if (video.preload === 'none' && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
+    reducedMotion.addEventListener('change', () => {
+      updateLoop();
+      if (reducedMotion.matches) video.pause();
+      else updatePlayback();
+    });
+    document.addEventListener('visibilitychange', updatePlayback);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+      updatePlayback();
+    }, {threshold: [.35]});
+    observer.observe(video);
+
+    if (video.preload === 'none') {
+      const preload = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         video.preload = 'metadata';
-        observer.disconnect();
+        preload.disconnect();
       }, {rootMargin: '400px'});
-      observer.observe(video);
+      preload.observe(video);
     }
   }
 })();

@@ -177,18 +177,6 @@
 .ff-campaign figcaption span { color: var(--signal); white-space: nowrap; }
 .ff-campaign img, .ff-campaign video { display: block; width: 100%; height: auto; object-fit: contain; }
 .ff-campaign video { aspect-ratio: 9/16; background: var(--obsidian); }
-.ff-campaign-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
-.ff-campaign-controls button {
-  background: transparent;
-  border: 1px solid rgb(123 128 132 / 60%);
-  color: var(--bone);
-  font: 400 12px/1.3 var(--technical);
-  min-height: 44px;
-  padding: 8px 13px;
-  cursor: pointer;
-}
-.ff-campaign-controls button:is(:hover,:focus-visible) { border-color: var(--signal); }
-.ff-campaign-controls button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .ff-film-status { font: 400 13px/1.4 var(--technical); }
 @media (max-width: 640px) {
   .ff-campaign-pair { grid-template-columns: minmax(0,1fr); row-gap: 32px; }
@@ -210,15 +198,38 @@
   object-fit: contain;
   background: var(--obsidian);
 }
-.ff-campaign-pair .ff-campaign-controls button {
-  background: var(--obsidian);
-  border-color: var(--rule-color, #63605c);
-}
-.ff-campaign-pair .ff-campaign-controls button:is(:hover,:focus-visible) {
-  color: var(--signal);
-  border-color: var(--signal);
-}
 .faultform .ff-focus {
   --cult-progress: .25;
   margin-top: var(--project-section-space);
+}
+.ff-film-frame { position: relative; }
+.ff-film-surface, .ff-film-speaker {
+  position: absolute;
+  border: 0;
+  cursor: pointer;
+  color: var(--bone);
+}
+.ff-film-surface { inset: 0; width: 100%; background: transparent; }
+.ff-film-speaker {
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border-radius: 50%;
+  background: rgb(17 17 17 / 86%);
+}
+.ff-film-speaker svg { display: block; width: 100%; height: 100%; }
+.ff-film-speaker[aria-pressed="false"] .ff-speaker-on,
+.ff-film-speaker[aria-pressed="true"] .ff-speaker-off { display: none; }
+.ff-film-speaker:hover { color: var(--signal); }
+.ff-film-frame button:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
+.ff-film-surface:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: var(--obsidian);
+  padding: 8px 10px;
+  font: 400 12px/1 var(--technical);
 }
