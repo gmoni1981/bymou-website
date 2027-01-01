@@ -56,10 +56,24 @@
   }
 
   function followPage() {
+    if (reduced.matches) {
+      measure();
+      return;
+    }
     const offset = pinStart - section.getBoundingClientRect().top;
     const entry = clamp(1 + offset / (innerHeight * .36));
     render(distance * clamp(offset / travel), entry);
   }
+
+  // Lenis advances the page on the GSAP ticker. Read the position after
+  // that update in the same frame, only while the section is nearby.
+  const proximity = new IntersectionObserver(([entry]) => {
+    gsap?.ticker.remove(followPage);
+    if (pinned && entry.isIntersecting) {
+      followPage();
+      gsap.ticker.add(followPage);
+    }
+  }, {rootMargin: '40% 0px'});
 
   function followSwipe() {
     if (!pinned) render(Math.max(0, Math.min(distance, track.scrollLeft)));
@@ -89,13 +103,14 @@
         pinned = true;
         track.scrollLeft = 0;
         section.classList.add('process-pinned');
-        window.addEventListener('scroll', followPage, {passive: true});
+        proximity.observe(section);
       }
       followPage();
     } else {
       if (pinned) {
         pinned = false;
-        window.removeEventListener('scroll', followPage);
+        proximity.disconnect();
+        gsap.ticker.remove(followPage);
         section.classList.remove('process-pinned');
         gsap.set(stages, {clearProps: 'transform'});
         track.scrollLeft = Math.min(distance, startIndex * width);
@@ -127,7 +142,7 @@
 
   nav.hidden = false;
   track.addEventListener('scroll', followSwipe, {passive: true});
-  reduced.addEventListener('change', measure);
+  reduced.addEventListener('change', () => requestAnimationFrame(measure));
   window.addEventListener('resize', measure);
   window.addEventListener('pageshow', measure);
   new ResizeObserver(measure).observe(spread);
