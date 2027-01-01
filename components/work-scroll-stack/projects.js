@@ -48,6 +48,6 @@ export const projects = [
     "category": "Brand Strategy, Visual Identity & Digital Experience",
     "cover": "/public/projects/faultform/faultform-architectural-hero.jpg",
     "alt": "An interrupted orange line across concrete steps",
-    "href": "/work/faultform"
+    "href":new URL("/work/faultform",import.meta.url).href
   }
 ];
