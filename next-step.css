@@ -18,3 +18,31 @@
 #next-step :focus-visible {outline:2px solid #ea4788;outline-offset:3px}
 @media(max-width:600px){#next-fields:not([hidden]){grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#next-rows strong{transition:none}}
+html.appointment-open {overflow:hidden}
+#next-dialog {box-sizing:border-box;width:min(940px,calc(100% - 32px));max-height:calc(100dvh - 34px);padding:0;border:1px solid #5d5056;color:#f4f2ed;background:#141214;overscroll-behavior:contain}
+#next-dialog::backdrop {background:rgb(8 7 9 / 77%);backdrop-filter:blur(6px)}
+#next-dialog [hidden] {display:none!important}
+#next-dialog .appointment {display:grid;grid-template-columns: .85fr 1.15fr}
+#next-dialog .appointment-intro,#next-dialog .appointment-content {padding:clamp(24px,4vw,52px)}
+#next-dialog .appointment-intro {background:#1c171b;border-right:1px solid #fff2}
+#next-dialog .appointment-mark {display:block;margin-bottom:32px;font:700 14px/1 system-ui;letter-spacing:.25em}
+#next-dialog h2 {font-size:clamp(30px,4vw,54px);max-width:10ch}
+#next-dialog h3 {font:400 clamp(24px,3vw,36px)/1.1 Georgia;margin:10px 0}
+#next-dialog form {padding:0}
+#next-dialog label {margin:10px 0}
+#next-dialog input {color-scheme:dark}
+#next-dialog button {margin-top:10px}
+#next-dialog .appointment-close {position:absolute;top:8px;right:12px;margin:0;font-size:27px;width:44px;height:44px;padding:0;border:0}
+#next-dialog #next-fields {gap:6px 12px}
+#next-dialog #appointment-summary {border-top:1px solid #fff3;padding-top:14px;color:#f294bc}
+#next-rows button[aria-haspopup]:focus {color:#ea4788}
+@media(max-width:690px){
+ #next-dialog .appointment {grid-template-columns:1fr}
+ #next-dialog .appointment-intro {border-right:0;border-bottom:1px solid #fff2}
+ #next-dialog .appointment-mark {margin-bottom:16px}
+ #next-dialog h2 {max-width:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #next-dialog[open] .appointment {animation:appointment-in .22s ease-out}
+ @keyframes appointment-in {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
