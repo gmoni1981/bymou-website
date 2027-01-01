@@ -160,10 +160,10 @@
 .ff-campaign h2 { font-size: clamp(28px,4vw,58px); }
 .ff-campaign-pair {
   display: grid;
-  grid-template-columns: minmax(0,.558139535fr) minmax(0,.5625fr);
+  grid-template-columns: repeat(2,minmax(0,1fr));
   align-items: start;
   gap: clamp(16px,3vw,44px);
-  max-width: 940px;
+  max-width: min(880px, max(540px, calc((100svh - 220px) * 1.125)));
   margin: clamp(26px,4vw,56px) auto 0;
 }
 .ff-campaign figcaption {
@@ -202,3 +202,23 @@
 .ff-launch-film h2 span { color: var(--signal); }
 .ff-launch-film figure { max-width: 1120px; margin-inline: auto; }
 .ff-launch-film video { aspect-ratio: 16/9; }
+
+/* Matching 9:16 canvases preserve the originals, including the slightly narrower still. */
+.ff-campaign-pair :is(img,video) {
+  aspect-ratio: 9 / 16;
+  height: auto;
+  object-fit: contain;
+  background: var(--obsidian);
+}
+.ff-campaign-pair .ff-campaign-controls button {
+  background: var(--obsidian);
+  border-color: var(--rule-color, #63605c);
+}
+.ff-campaign-pair .ff-campaign-controls button:is(:hover,:focus-visible) {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+.faultform .ff-focus {
+  --cult-progress: .25;
+  margin-top: var(--project-section-space);
+}
