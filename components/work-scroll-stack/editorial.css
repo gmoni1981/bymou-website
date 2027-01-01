@@ -85,3 +85,8 @@
   aspect-ratio:auto;
   object-fit:contain;
 }
+
+/* Keep FAULTFORM on the same full-image card treatment as SNAP THEORY. */
+.work-index .scroll-stack-card.wi-project:has(img[src$="/faultform/faultform-architectural-hero.jpg"]) { height:auto; box-shadow:none; }
+.work-index .wi-project-link img[src$="/faultform/faultform-architectural-hero.jpg"] { height:auto; aspect-ratio:16/9; }
+.work-index .wi-project:has(img[src$="/faultform/faultform-architectural-hero.jpg"]) .scroll-stack-card__shade { display:none; }
