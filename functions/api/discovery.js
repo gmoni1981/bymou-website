@@ -45,6 +45,24 @@ async function readRequest(request) {
   return JSON.parse(text + decoder.decode());
 }
 
+const intents = {'1':'Building a brand','2':'Growing a brand','3':'Creative partnership'};
+function validateEnquiry(brief, kind) {
+  if (!plain(brief)) return;
+  const fields = {name:90,email:160,company:110,site:220,goal:1200,services:220,timeline:220,budget:220,funding:50,intent:1};
+  if (kind === 'introduction') fields.preferred = 220;
+  if (Object.keys(brief).some(key => !Object.hasOwn(fields,key))) return;
+  const clean = {};
+  for (const [key, max] of Object.entries(fields)) {
+    const value = brief[key];
+    if (typeof value !== 'string' || value.length > max || /[\x00-\x1f\x7f]/.test(value) && key !== 'goal') return;
+    clean[key] = value.trim();
+    if (!clean[key] && key !== 'site') return;
+  }
+  if (!emailOK(clean.email) || !Object.hasOwn(intents,clean.intent) ||
+      !['Yes, ready to commission','Funding or approval pending','Still exploring'].includes(clean.funding)) return;
+  return clean;
+}
+
 export async function onRequest({request,env}) {
   const url = new URL(request.url);
   if (!['GET','POST'].includes(request.method)) return reply(405);
@@ -54,8 +72,10 @@ export async function onRequest({request,env}) {
   if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return reply(415);
   let input;
   try { input = await readRequest(request); } catch { return reply(400); }
-  if (!plain(input) || Object.keys(input).some(k => !['token','requestId','brief'].includes(k))) return reply(400);
-  const {token,requestId} = input, brief = validate(input.brief);
+  if (!plain(input) || Object.keys(input).some(k => !['token','requestId','brief','kind'].includes(k))) return reply(400);
+  const {token,requestId,kind} = input;
+  if (kind !== undefined && !['enquiry','introduction'].includes(kind)) return reply(400);
+  const brief = kind ? validateEnquiry(input.brief,kind) : validate(input.brief);
   if (!brief || typeof token !== 'string' || !token.trim() || token.length > 2048 ||
       typeof requestId !== 'string' || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(requestId)) return reply(400);
 
@@ -70,7 +90,13 @@ export async function onRequest({request,env}) {
     const check = await verification.json();
     if (check.success !== true || check.hostname !== url.hostname || check.action !== 'discovery') return reply(403);
 
-    const text = entries(brief).map(([heading,values],i) =>
+    const enquiryEntries = kind && [
+      ['Project enquiry',[intents[brief.intent],brief.name,brief.company,brief.email,brief.site]],
+      ['Objective',[brief.goal]], ['Services',[brief.services]], ['Timeline',[brief.timeline]],
+      ['Budget',[brief.budget]], ['Funding',[brief.funding]],
+      ...(kind === 'introduction' ? [['15-minute introduction requested — awaiting owner confirmation',[brief.preferred]]] : [])
+    ];
+    const text = (enquiryEntries || entries(brief)).map(([heading,values],i) =>
       '0'+(i+1)+'  '+heading.toUpperCase()+'\n'+(values.filter(Boolean).join('\n') || 'Not provided')
     ).join('\n\n');
     const result = await fetch('https://api.resend.com/emails',{
@@ -80,12 +106,27 @@ export async function onRequest({request,env}) {
       body:JSON.stringify({
         from:'BYMOU Studio <studio@bymou.space>',
         to:['mou@bymou.space'], reply_to:brief.email,
-        subject:'BYMOU Discovery — '+(brief.company || brief.name), text
+        subject:(kind === 'introduction' ? 'BYMOU Introduction Request — ' : 'BYMOU Discovery — ')+(brief.company || brief.name), text
       })
     });
     if (!result.ok) return reply(result.status === 429 ? 429 : 502);
     const {id} = await result.json();
     if (typeof id !== 'string' || !id.trim()) return reply(502);
+    if (kind) {
+      const acknowledgement = await fetch('https://api.resend.com/emails',{
+        method:'POST', redirect:'manual', signal:AbortSignal.timeout(12000),
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.RESEND_API_KEY,
+          'Idempotency-Key':'bymou-discovery-ack/'+requestId},
+        body:JSON.stringify({
+          from:'BYMOU Studio <studio@bymou.space>', to:[brief.email], reply_to:'mou@bymou.space',
+          subject:kind === 'introduction' ? 'BYMOU — Introduction requested' : 'BYMOU — Enquiry received',
+          text:kind === 'introduction' ?
+            'Thank you for requesting a 15-minute introduction. Your preferred times are '+brief.preferred+'. Your appointment is pending until BYMOU confirms it by email.' :
+            'Thank you for telling BYMOU about your project. Your enquiry has been received. You can request a 15-minute introduction on the enquiry page.'
+        })
+      });
+      if (!acknowledgement.ok) return reply(502);
+    }
     return reply(200,{accepted:true});
   } catch {
     // Never expose provider responses, secrets or private answers in logs or to the browser.

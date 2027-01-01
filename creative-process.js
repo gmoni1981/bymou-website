@@ -11,7 +11,9 @@
   const format = n => String(n).padStart(2, '0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const gsap = window.gsap;
-  const move = gsap?.quickSetter(stages, 'x', 'px');
+  const move = gsap?.quickSetter(stages, 'x', 'px') || (x => {
+    for (const stage of stages) stage.style.transform = 'translateX(' + x + 'px)';
+  });
   const ease = gsap?.parseEase('power1.out') || (value => value);
   const clamp = value => Math.max(0, Math.min(1, value));
   let width, capacity, visible, limit, distance, current;
@@ -72,7 +74,7 @@
     gsap?.ticker.remove(followPage);
     if (pinned && entry.isIntersecting) {
       followPage();
-      gsap.ticker.add(followPage);
+      gsap?.ticker.add(followPage);
     }
   }, {rootMargin: '40% 0px'});
 
@@ -111,9 +113,9 @@
       if (pinned) {
         pinned = false;
         proximity.disconnect();
-        gsap.ticker.remove(followPage);
+        gsap?.ticker.remove(followPage);
         section.classList.remove('process-pinned');
-        gsap.set(stages, {clearProps: 'transform'});
+        for (const stage of stages) stage.style.transform = '';
         track.scrollLeft = Math.min(distance, startIndex * width);
         // The hero above also collapses when this preference changes.
         if (reduced.matches && inSequence) {
@@ -152,6 +154,11 @@
   nav.hidden = false;
   track.addEventListener('scroll', followSwipe, {passive: true});
   reduced.addEventListener('change', () => requestAnimationFrame(measure));
+  let scrollFrame;
+  window.addEventListener('scroll', () => {
+    if (!pinned || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; if (pinned) followPage(); });
+  }, {passive: true});
   window.addEventListener('resize', measure);
   window.addEventListener('pageshow', measure);
   // Wait for the homepage modules to register their Lenis tick before ours.
