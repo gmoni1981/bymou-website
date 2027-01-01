@@ -1,6 +1,7 @@
 (() => {
   const track = document.getElementById('process-stages');
   const section = track.closest('#creative-process');
+  const spread = section.querySelector('.process-inner');
   const nav = section.querySelector('.process-nav');
   const [previous, next] = nav.querySelectorAll('button');
   const count = nav.querySelector('.process-count');
@@ -9,27 +10,43 @@
   const total = stages.length;
   const format = n => String(n).padStart(2, '0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let width, capacity, visible, limit, maxScroll, current;
+  const gsap = window.gsap;
+  const move = gsap?.quickSetter(stages, 'x', 'px');
+  const ease = gsap?.parseEase('power1.out') || (value => value);
   const clamp = value => Math.max(0, Math.min(1, value));
+  let width, capacity, visible, limit, distance, current;
+  let pinStart, travel, pinned = false, lastX, lastEntry;
 
-  function update() {
-    const x = Math.min(maxScroll, Math.max(0, track.scrollLeft));
+  function render(x, entry = 1) {
+    if (x === lastX && entry === lastEntry) return;
+    lastX = x;
+    lastEntry = entry;
+    if (pinned) move(-x);
     const position = x / width;
     const index = Math.min(limit, Math.round(position));
-    rule.style.setProperty('--process-position', (maxScroll ? x / maxScroll * limit / total * 100 : 0) + '%');
+    const progress = distance ? x / distance : 0;
+    rule.style.setProperty('--process-position', progress * limit / total * 100 + '%');
 
-    // Keep the narrow preview to the numeral. Reveal its copy as it enters.
     stages.forEach((stage, i) => {
       const left = i - position;
       const coverage = Math.min(left + 1, capacity - left);
-      const reveal = reduced.matches
-        ? Number(visible === 1 || coverage > .3)
-        : clamp((coverage - .3) / .55);
       const [number, text] = stage.children;
-      number.style.transform = reduced.matches ? '' : 'translateY(' + (1 - reveal) * 6 + 'px)';
-      text.style.transform = reduced.matches ? '' : 'translateY(' + (1 - reveal) * 10 + 'px)';
-      text.style.opacity = reveal;
+      if (reduced.matches) {
+        number.style.opacity = '';
+        number.style.transform = text.style.transform = '';
+        text.style.opacity = Number(visible === 1 || coverage > .3);
+        return;
+      }
+      // Derive both reveals from geometry so they also unwind on the way back.
+      const arrival = clamp(entry * 1.3 - Math.min(i, visible - 1) * .12);
+      const numeral = ease(arrival * clamp(coverage / .65));
+      const copy = ease(clamp((arrival - .12) / .88) * clamp((coverage - .3) / .6));
+      number.style.opacity = numeral;
+      number.style.transform = 'translateY(' + (1 - numeral) * 10 + 'px)';
+      text.style.opacity = copy;
+      text.style.transform = 'translateY(' + (1 - copy) * 12 + 'px)';
     });
+
     if (index === current) return;
     current = index;
     previous.disabled = index === 0;
@@ -38,24 +55,64 @@
     count.textContent = range + ' / ' + format(total);
   }
 
+  function followPage() {
+    const offset = pinStart - section.getBoundingClientRect().top;
+    const entry = clamp(1 + offset / (innerHeight * .36));
+    render(distance * clamp(offset / travel), entry);
+  }
+
+  function followSwipe() {
+    if (!pinned) render(Math.max(0, Math.min(distance, track.scrollLeft)));
+  }
+
   function measure() {
     width = stages[0].getBoundingClientRect().width;
     if (!width) return;
     capacity = track.clientWidth / width;
     visible = Math.floor(capacity + .01);
     limit = total - visible;
-    maxScroll = track.scrollWidth - track.clientWidth;
+    distance = Math.max(0, width * total - track.clientWidth);
     rule.style.setProperty('--process-fraction', visible / total);
-    current = -1;
-    update();
+    const inset = Math.round((innerHeight - spread.offsetHeight) / 2);
+    const canPin = !!move && !reduced.matches && visible > 1 && inset >= 12 && distance > 0;
+    const startIndex = current || 0;
+    current = lastX = lastEntry = undefined;
+    if (canPin) {
+      const pad = parseFloat(getComputedStyle(section).paddingTop);
+      const scrollPad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      pinStart = inset - pad;
+      travel = Math.round(Math.min(distance, innerHeight * 2.15));
+      section.style.setProperty('--process-top', inset + 'px');
+      section.style.setProperty('--process-travel', travel + 'px');
+      section.style.setProperty('--process-anchor', (pinStart - scrollPad) + 'px');
+      if (!pinned) {
+        pinned = true;
+        track.scrollLeft = 0;
+        section.classList.add('process-pinned');
+        window.addEventListener('scroll', followPage, {passive: true});
+      }
+      followPage();
+    } else {
+      if (pinned) {
+        pinned = false;
+        window.removeEventListener('scroll', followPage);
+        section.classList.remove('process-pinned');
+        gsap.set(stages, {clearProps: 'transform'});
+        track.scrollLeft = Math.min(distance, startIndex * width);
+      }
+      followSwipe();
+    }
   }
 
   function go(index) {
     if (index < 0 || index > limit) return;
-    track.scrollTo({
-      left: index === limit ? maxScroll : index * width,
-      behavior: reduced.matches || Math.abs(index - current) > 1 ? 'instant' : 'smooth'
-    });
+    const x = index === limit ? distance : index * width;
+    if (pinned) {
+      const start = scrollY + section.getBoundingClientRect().top - pinStart;
+      window.scrollTo({top: start + travel * x / distance, behavior: 'smooth'});
+    } else {
+      track.scrollTo({left: x, behavior: reduced.matches ? 'instant' : 'smooth'});
+    }
   }
 
   previous.addEventListener('click', () => go(current - 1));
@@ -68,39 +125,11 @@
     go(keys[event.key]);
   });
 
-  // Native swipes and horizontal trackpads. A mouse wheel over the strip
-  // advances one spread at a time and returns to page scrolling at either end.
-  let lastStep = -Infinity;
-  track.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.shiftKey || !event.cancelable || !event.deltaY ||
-        Math.abs(event.deltaX) >= Math.abs(event.deltaY) || visible === 1) return;
-    const direction = Math.sign(event.deltaY);
-    if ((direction < 0 && current === 0) || (direction > 0 && current === limit)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.timeStamp - lastStep < 400) return;
-    lastStep = event.timeStamp;
-    go(current + direction);
-  }, {passive: false});
-
-  track.addEventListener('scroll', update, {passive: true});
-  reduced.addEventListener('change', update);
-  new ResizeObserver(measure).observe(track);
   nav.hidden = false;
+  track.addEventListener('scroll', followSwipe, {passive: true});
+  reduced.addEventListener('change', measure);
+  window.addEventListener('resize', measure);
+  window.addEventListener('pageshow', measure);
+  new ResizeObserver(measure).observe(spread);
   measure();
-
-  if (window.gsap && !reduced.matches) {
-    const entrance = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
-      entrance.disconnect();
-      if (reduced.matches) return;
-      const items = stages.slice(current, current + visible);
-      const tween = window.gsap.from(items, {
-        opacity: 0, y: 8, duration: .48, stagger: .065, ease: 'power2.out',
-        clearProps: 'opacity,transform'
-      });
-      reduced.addEventListener('change', () => tween.progress(1), {once: true});
-    }, {threshold: .1});
-    entrance.observe(track);
-  }
 })();

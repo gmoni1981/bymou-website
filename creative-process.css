@@ -169,3 +169,20 @@
 @container (max-width: 300px) {
   #creative-process .process-count { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 }
+/* The space below the sticky spread is consumed by its horizontal travel. */
+#creative-process.process-pinned {
+  scroll-margin-top: var(--process-anchor);
+}
+#creative-process.process-pinned .process-inner {
+  position: sticky;
+  top: var(--process-top);
+}
+#creative-process.process-pinned::after {
+  content: "";
+  display: block;
+  height: var(--process-travel);
+}
+#creative-process.process-pinned #process-stages {
+  overflow: clip;
+  scroll-snap-type: none;
+}
