@@ -15,7 +15,7 @@
   const ease = gsap?.parseEase('power1.out') || (value => value);
   const clamp = value => Math.max(0, Math.min(1, value));
   let width, capacity, visible, limit, distance, current;
-  let pinStart, travel, pinned = false, lastX, lastEntry;
+  let pinStart, travel, pinned = false, lastX, lastEntry, inSequence;
 
   function render(x, entry = 1) {
     if (x === lastX && entry === lastEntry) return;
@@ -61,6 +61,7 @@
       return;
     }
     const offset = pinStart - section.getBoundingClientRect().top;
+    inSequence = offset >= -1 && offset <= travel + 1;
     const entry = clamp(1 + offset / (innerHeight * .36));
     render(distance * clamp(offset / travel), entry);
   }
@@ -114,6 +115,14 @@
         section.classList.remove('process-pinned');
         gsap.set(stages, {clearProps: 'transform'});
         track.scrollLeft = Math.min(distance, startIndex * width);
+        // The hero above also collapses when this preference changes.
+        if (reduced.matches && inSequence) {
+          requestAnimationFrame(() => {
+            if (reduced.matches && spread.getBoundingClientRect().bottom < 0) {
+              spread.scrollIntoView({block: 'center', behavior: 'instant'});
+            }
+          });
+        }
       }
       followSwipe();
     }
@@ -145,6 +154,11 @@
   reduced.addEventListener('change', () => requestAnimationFrame(measure));
   window.addEventListener('resize', measure);
   window.addEventListener('pageshow', measure);
-  new ResizeObserver(measure).observe(spread);
-  measure();
+  // Wait for the homepage modules to register their Lenis tick before ours.
+  function start() {
+    new ResizeObserver(measure).observe(spread);
+    measure();
+  }
+  if (document.readyState === 'complete') start();
+  else document.addEventListener('DOMContentLoaded', start, {once: true});
 })();
