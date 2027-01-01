@@ -9,6 +9,7 @@
   const send = form.querySelector('[type=submit]');
   let source, preferred, token, widget, challenge, script, id, fingerprint, busy;
   let generation = 0;
+  let verificationTimer;
 
   function loadChallenge() {
     if (window.turnstile) return Promise.resolve();
@@ -36,6 +37,7 @@
 
   function resetVerification() {
     generation++;
+    clearTimeout(verificationTimer);
     if (widget !== undefined) window.turnstile.remove(widget);
     widget = token = undefined;
     send.disabled = true;
@@ -48,6 +50,7 @@
     status.textContent = 'Loading secure verification…';
     const fail = () => {
       if (current !== generation) return;
+      clearTimeout(verificationTimer);
       token = undefined;
       send.disabled = true;
       status.textContent = 'Verification could not finish. Please retry.';
@@ -57,11 +60,13 @@
       const [{sitekey}] = await warmup();
       if (current !== generation) return;
       status.textContent = 'Complete the security check to send your request.';
+      verificationTimer = setTimeout(fail, 45000);
       widget = window.turnstile.render('#next-verification', {
         sitekey, action:'discovery', theme:'dark', size:'flexible', appearance:'always',
         'response-field':false, retry:'never',
         callback: value => {
           if (current !== generation) return;
+          clearTimeout(verificationTimer);
           token = value;
           status.textContent = '';
           send.disabled = false;
@@ -99,7 +104,8 @@
     form.hidden = summary.hidden = true;
     time.hidden = false;
     resetVerification();
-    time.elements.date.focus();
+    dialog.scrollTop = 0;
+    time.elements.date.focus({preventScroll:true});
   });
   time.addEventListener('submit', event => {
     event.preventDefault();
@@ -109,7 +115,7 @@
     summary.hidden = form.hidden = false;
     time.hidden = true;
     dialog.scrollTop = 0;
-    form.elements.name.focus();
+    form.elements.name.focus({preventScroll:true});
     verify();
   });
   retry.addEventListener('click', verify);
