@@ -50,5 +50,5 @@ export const projects = [
     "alt": "An interrupted orange line across concrete steps",
     "href":new URL("/work/faultform",import.meta.url).href
   },
-  {"name": "BEFORE SI6 — Breakfast Bar", "category": "Creative Direction / Brand Strategy / Visual Identity / Hospitality Design / Packaging", "cover": "/public/projects/before-si6/cafe-exterior.png", "alt": "The blue BEFORE SI6 breakfast bar exterior in Marrakech","href":new URL("/work/before-si6",import.meta.url).href}
+  {"name": "BEFORE SI6 — Breakfast Bar", "category": "Creative Direction / Brand Strategy / Visual Identity / Hospitality Design / Packaging", "cover": "/public/projects/before-si6/storefront.png", "alt": "The blue BEFORE SI6 breakfast bar exterior in Marrakech","href":new URL("/work/before-si6",import.meta.url).href}
 ];
