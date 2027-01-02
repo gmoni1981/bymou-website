@@ -9,7 +9,7 @@
     let manualPause = false;
 
     function sync() {
-      play.setAttribute('aria-label', video.paused ? 'Play film' : 'Pause film');
+      play.setAttribute('aria-label', video.paused ? 'Play motion video' : 'Pause motion video');
       sound.setAttribute('aria-pressed', String(!video.muted));
     }
     function updateLoop() {
@@ -29,7 +29,7 @@
       if (video.paused) {
         manualPause = false;
         video.play().catch(() => {
-          status.textContent = 'The film could not play. Please try again.';
+          status.textContent = 'The motion video could not play. Please try again.';
           status.hidden = false;
         });
       } else {
