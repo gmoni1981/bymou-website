@@ -15,7 +15,9 @@ document.querySelectorAll('.cult').forEach(section => {
   const last = slides.length - 1;
   const total = String(slides.length).padStart(2, '0');
   let captionMotion;
-  const desktop = matchMedia('(min-width:761px) and (min-height:570px) and (prefers-reduced-motion:no-preference)');
+  const pin = matchMedia(section.hasAttribute('data-cult-pin-mobile')
+    ? '(min-height:480px) and (prefers-reduced-motion:no-preference)'
+    : '(min-width:761px) and (min-height:570px) and (prefers-reduced-motion:no-preference)');
   let active = 0;
   let frame = 0;
   let touch;
@@ -44,7 +46,7 @@ document.querySelectorAll('.cult').forEach(section => {
   const stride = () => Math.min(230, innerHeight * .28);
   function update() {
     frame = 0;
-    if (!desktop.matches) return;
+    if (!pin.matches) return;
     const distance = -section.getBoundingClientRect().top;
     if (distance < 0 || distance > stride() * last + 1) {
       previousStep = -1;
@@ -59,7 +61,7 @@ document.querySelectorAll('.cult').forEach(section => {
 
   function move(direction) {
     select(active + direction);
-    if (!desktop.matches) return;
+    if (!pin.matches) return;
     const top = section.getBoundingClientRect().top;
     if (top <= 1 && top >= -stride() * last - 1) {
       previousStep = active;
@@ -93,10 +95,10 @@ document.querySelectorAll('.cult').forEach(section => {
   });
   windowEl.addEventListener('pointercancel', () => { touch = undefined; });
   window.addEventListener('scroll', () => {
-    if (desktop.matches && !frame) frame = requestAnimationFrame(update);
+    if (pin.matches && !frame) frame = requestAnimationFrame(update);
   }, { passive:true });
   window.addEventListener('resize', resize, { passive:true });
-  desktop.addEventListener('change', resize);
+  pin.addEventListener('change', resize);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     section.setAttribute('data-prepare', '');
     const reveal = new IntersectionObserver(([entry]) => {

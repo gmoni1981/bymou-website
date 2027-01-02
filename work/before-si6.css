@@ -7,7 +7,23 @@
   color: var(--before-blue);
 }
 
-.before-subtitle { margin: .5em 0 0; font-size: clamp(20px, 2.4vw, 32px); }
+/* Display the existing Blueberry lockup from the original identity artwork. */
+.before-wordmark {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 370px);
+  aspect-ratio: 900 / 469;
+}
+
+.before-wordmark img {
+  position: absolute;
+  display: block;
+  left: -5%;
+  top: -29.4%;
+  width: 149.3333%;
+  max-width: none;
+  height: auto;
+}
 .before-intro .snap-disciplines { max-width: 29ch; }
 .before-intro .project-copy section + section {
   margin-top: clamp(28px, 4vw, 56px);
@@ -29,7 +45,36 @@
 
 .before-intro .project-copy section > p:last-child { margin-bottom: 0; }
 .before-chapter { padding-block: var(--project-section-space); }
-.before-dna { background: var(--before-blue); color: var(--before-cream); }
+.before-si6 .cult.before-dna {
+  --sheet-width: min(100%, 1420px, calc((100svh - 144px) * 16 / 9));
+  background: var(--before-blue);
+  color: var(--before-cream);
+}
+
+.before-dna .cult-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+.before-dna :is(.cult-heading, .cult-window, .cult-controls) { width: var(--sheet-width); }
+.before-dna .cult-heading { margin-bottom: 12px; }
+.before-dna .cult-heading h2 { margin: 0; }
+.before-dna .cult-slide img { aspect-ratio: 16 / 9; object-fit: contain; transform: none; }
+.before-dna .cult-caption { min-height: 0; }
+.before-dna .cult-count { font: 400 13px/1.4 monospace; }
+.before-dna .cult-controls { margin-top: 6px; }
+.before-dna .cult-nav { gap: 0; }
+.before-dna .cult-nav button { width: 44px; padding: 0; font-size: 19px; }
+.before-dna :is(button, .cult-window):focus-visible { outline: 2px solid var(--before-green); outline-offset: -2px; }
+
+@media (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .before-dna[data-ready]::after { content: ""; display: block; height: var(--cult-run); }
+  .before-dna[data-ready] .cult-pin { position: sticky; top: 0; min-height: 100svh; }
+}
 .before-dna .before-label { color: var(--before-green); }
 .before-menu { background: var(--before-green); }
 .before-sheets { display: grid; gap: var(--project-media-gap); }
