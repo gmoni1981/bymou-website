@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="/work/scoop-identity.css?v=2">
   <script src="/work/scoop-identity.js?v=4" defer></script>
   <link rel="stylesheet" href="/work/faultform.css?v=visible-loop">
+  <link rel="stylesheet" href="/work/faultform-demo.css">
+  <script src="/work/faultform-demo.js" defer></script>
 </head>
 <body class="snap-page">
   <header class="snap-nav">
@@ -208,6 +210,36 @@
             <button type="button" data-cult-step="1" aria-label="Next sheet"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h43m0 0L35 2m10 10L35 22"/></svg></button>
           </div>
           <div class="cult-progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-media ff-demo" id="interactive-demo" aria-labelledby="ff-demo-title">
+      <header class="ff-demo-intro">
+        <p class="ff-demo-kicker">FAULTFORM / INTERACTIVE DEMONSTRATION</p>
+        <h2 id="ff-demo-title">See exactly where it breaks.</h2>
+        <p>Simulated environment. No real transactions occur.</p>
+      </header>
+      <div class="ff-demo-stage">
+        <header class="ff-demo-scenario">
+          <div><p class="ff-demo-kicker">SCENARIO / ORDER #042</p><h3>RF-042 — Duplicate refund</h3><p>Policy: Refund at most once per order.</p></div>
+          <p class="ff-demo-verdict" data-verdict="ready" role="status">Ready</p>
+        </header>
+        <ol class="ff-demo-trace" aria-label="Decision trace">
+          <li><span>01</span><strong>Receive</strong><small>Waiting</small></li>
+          <li><span>02</span><strong>Find order</strong><small>Waiting</small></li>
+          <li><span>03</span><strong>Check refund</strong><small>Waiting</small></li>
+          <li><span>04</span><strong>Decide</strong><small>Waiting</small></li>
+          <li><span>05</span><strong>Verify</strong><small>Waiting</small></li>
+        </ol>
+        <div class="ff-demo-actions">
+          <button type="button" data-run disabled>Run test</button>
+          <button type="button" data-corrected disabled>Test corrected agent</button>
+        </div>
+        <div class="ff-demo-log">
+          <h4>Execution log</h4>
+          <p data-summary>Run the original agent to inspect the decision trace.</p>
+          <ol data-log aria-label="Execution steps"></ol>
         </div>
       </div>
     </section>
