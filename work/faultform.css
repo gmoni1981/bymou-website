@@ -233,3 +233,59 @@
   padding: 8px 10px;
   font: 400 12px/1 var(--technical);
 }
+
+.faultform .ff-approach {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  column-gap: clamp(28px, 7vw, 120px);
+  row-gap: clamp(24px, 4vw, 64px);
+  border-top: var(--rule);
+  margin-top: var(--project-section-space);
+  padding-top: clamp(36px, 6vw, 88px);
+}
+.ff-approach .ff-approach-label {
+  color: var(--signal);
+  font: 400 12px/1.5 var(--technical);
+  letter-spacing: .11em;
+  margin: 0 0 18px;
+}
+.ff-approach h2 {
+  font-size: clamp(46px, 6vw, 100px);
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.ff-approach-copy {
+  padding-top: clamp(18px, 4vw, 62px);
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.6;
+  max-width: 54ch;
+}
+.ff-approach-copy p { margin: 0 0 1em; }
+.ff-approach-copy .ff-approach-credit { margin: 1.6em 0 0; }
+.ff-approach-line {
+  grid-column: 1 / -1;
+  height: 16px;
+  background: var(--signal);
+  clip-path: polygon(0 87%, 51% 87%, 54% 0, 100% 0, 100% 13%, 54.15% 13%, 51.15% 100%, 0 100%);
+}
+@media (max-width: 720px) {
+  .faultform .ff-approach { grid-template-columns: 1fr; }
+  .ff-approach-copy { padding-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ff-approach :is(.ff-approach-heading, .ff-approach-copy) {
+      animation: ff-approach-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .ff-approach-line {
+      animation: ff-approach-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+      transform-origin: left;
+    }
+    @keyframes ff-approach-reveal { from { opacity: .65; transform: translateY(10px); } }
+    @keyframes ff-approach-draw { from { scale: .15 1; } }
+  }
+}
