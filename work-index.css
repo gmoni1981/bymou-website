@@ -74,3 +74,8 @@
 .work-index .scroll-stack-card.wi-project:has(img[src$="/faultform/faultform-architectural-hero.jpg"]) { height:auto; box-shadow:none; }
 .work-index .wi-project-link img[src$="/faultform/faultform-architectural-hero.jpg"] { height:auto; aspect-ratio:16/9; }
 .work-index .wi-project:has(img[src$="/faultform/faultform-architectural-hero.jpg"]) .scroll-stack-card__shade { display:none; }
+
+/* Show the full BEFORE SI6 cover, including the typeset title. */
+.work-index .scroll-stack-card.wi-project:has(img[src$="/before-si6/cafe-exterior.png"]) { height:auto; box-shadow:none; }
+.work-index .wi-project-link img[src$="/before-si6/cafe-exterior.png"] { height:auto; aspect-ratio:auto; object-fit:contain; }
+.work-index .wi-project:has(img[src$="/before-si6/cafe-exterior.png"]) .scroll-stack-card__shade { display:none; }

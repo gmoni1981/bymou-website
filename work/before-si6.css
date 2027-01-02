@@ -1,0 +1,59 @@
+.before-si6 {
+  --before-blue: #344DC6;
+  --before-pink: #E97A91;
+  --before-green: #B9D88A;
+  --before-cream: #F6F0E6;
+  background: var(--before-cream);
+  color: var(--before-blue);
+}
+
+.before-subtitle { margin: .5em 0 0; font-size: clamp(20px, 2.4vw, 32px); }
+.before-intro .snap-disciplines { max-width: 29ch; }
+.before-intro .project-copy section + section {
+  margin-top: clamp(28px, 4vw, 56px);
+  padding-top: clamp(24px, 3vw, 44px);
+  border-top: 2px solid var(--before-pink);
+}
+
+.before-si6 .before-label {
+  margin: 0 0 1em;
+  font: 700 .78rem/1.5 Arial, Helvetica, sans-serif;
+  letter-spacing: .13em;
+}
+
+.before-intro h2 {
+  margin: 0 0 .35em;
+  font: 400 clamp(31px, 4vw, 58px)/1.04 "BYMOU Project Serif", Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.before-intro .project-copy section > p:last-child { margin-bottom: 0; }
+.before-chapter { padding-block: var(--project-section-space); }
+.before-dna { background: var(--before-blue); color: var(--before-cream); }
+.before-dna .before-label { color: var(--before-green); }
+.before-menu { background: var(--before-green); }
+.before-sheets { display: grid; gap: var(--project-media-gap); }
+
+.before-sheets .before-label {
+  margin: 0;
+  padding-bottom: 1em;
+  border-bottom: 1px solid currentColor;
+}
+
+.before-sheets figure { margin: 0; }
+.before-sheets img { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .before-sheets figure {
+      animation: before-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes before-reveal {
+  from { opacity: .72; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
