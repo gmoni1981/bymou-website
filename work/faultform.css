@@ -291,6 +291,7 @@
 }
 
 .faultform .ff-finale {
+  margin-inline: auto;
   margin-top: var(--project-media-gap);
   padding-top: 0;
   border-top: 0;
