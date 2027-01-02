@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/work/project-layout.css?v=1">
   <link rel="stylesheet" href="/work/scoop-identity.css?v=2">
   <script src="/work/scoop-identity.js?v=4" defer></script>
-  <link rel="stylesheet" href="/work/faultform.css?v=bymou-approach">
+  <link rel="stylesheet" href="/work/faultform.css?v=editorial-finale">
   <link rel="stylesheet" href="/work/faultform-demo.css">
   <script src="/work/faultform-demo.js" defer></script>
 </head>
@@ -257,6 +257,22 @@
       </div>
       <div class="ff-approach-line" aria-hidden="true"></div>
     </section>
+
+    <figure class="project-media ff-campaign ff-finale" id="editorial-finale" aria-label="FAULTFORM editorial finale">
+      <div class="ff-film-frame">
+          <video id="ff-finale-video" data-ff-film src="/public/projects/faultform/editorial-finale.mp4" width="960" height="540"
+             preload="none" controls muted playsinline aria-label="FAULTFORM editorial finale motion video"></video>
+          <button type="button" class="ff-film-surface" data-film-play aria-label="Play motion video" aria-controls="ff-finale-video" hidden></button>
+          <button type="button" class="ff-film-speaker" data-film-sound aria-label="Sound" aria-pressed="false" aria-controls="ff-finale-video" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6l-5 4H4z"/>
+              <path class="ff-speaker-on" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>
+              <path class="ff-speaker-off" d="m16 10 4 4m0-4-4 4"/>
+            </svg>
+          </button>
+        </div>
+      <p class="ff-film-status" role="status" hidden></p>
+    </figure>
 
     <footer class="project-media"><span>Creative direction by BYMOU</span><a href="/work/soft-riot">Next project →</a></footer>
   </main>

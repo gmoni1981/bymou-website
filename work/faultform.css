@@ -289,3 +289,10 @@
     @keyframes ff-approach-draw { from { scale: .15 1; } }
   }
 }
+
+.faultform .ff-finale {
+  margin-top: var(--project-media-gap);
+  padding-top: 0;
+  border-top: 0;
+}
+.ff-finale video { aspect-ratio: 16/9; }
